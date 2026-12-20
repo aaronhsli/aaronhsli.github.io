@@ -245,17 +245,6 @@ input, select, textarea {
 		box-sizing: inherit;
 	}
 
-	body.is-preload *, body.is-preload *:before, body.is-preload *:after {
-		-moz-animation: none !important;
-		-webkit-animation: none !important;
-		-ms-animation: none !important;
-		animation: none !important;
-		-moz-transition: none !important;
-		-webkit-transition: none !important;
-		-ms-transition: none !important;
-		transition: none !important;
-	}
-
 /* Type */
 
 	body {
@@ -3331,114 +3320,6 @@ input, select, textarea {
 
 		}
 
-		body.is-preload #header.alt > * {
-			opacity: 0;
-		}
-
-		body.is-preload #header.alt .logo {
-			-moz-transform: scale(0.8) rotate(-30deg);
-			-webkit-transform: scale(0.8) rotate(-30deg);
-			-ms-transform: scale(0.8) rotate(-30deg);
-			transform: scale(0.8) rotate(-30deg);
-		}
-
-	#nav {
-		position: fixed;
-		top: 0;
-		left: 0; 
-		width: 100%;
-		background: transparent; 
-		color: white;
-		z-index: 1000;
-		justify-content: space-between; 
-		padding: 1rem 20px; 
-		transition: background-color 0.3s ease, opacity 0.3s ease; 
-		opacity: 0;
-		display: flex; 
-	}
-
-	#nav.visible {
-		opacity: 1; 
-		visibility: visible; 
-		background-image: linear-gradient(rgba(10, 22, 45, 1), rgba(10, 22, 45, 1)), url("images/overlay.png");
-		background-blend-mode: overlay;
-	}
-	
-	#nav .icons {
-		display: flex; 
-		list-style: none; 
-		margin: 0; 
-		padding: 0; 
-		justify-content: flex-start; 
-	}
-	
-	#nav .main-nav {
-		margin: 0;
-		padding: 0; 
-		list-style: none; 
-		display: flex; 
-		justify-content: flex-end; 
-	}
-
-	#nav .main-nav a {
-		border-bottom: none; /* Bottom border for links */
-		color: #fff;                /* Default text color */
-		text-decoration: none;       /* Remove underline */
-		transition: color 0.3s ease; /* Smooth color transition */
-		padding:0;
-		margin:0;
-		line-height: normal;
-		box-sizing: border-box; 
-	}
-	
-	#nav .main-nav a:hover {
-		color: #bbb; /* Change text color on hover */
-		border-color: #bbb; /* Optional: Change border color on hover */
-	}
-	
-	#nav .main-nav li {
-		margin: 0 1rem; 
-	}
-	
-	#nav .main-nav li a {
-		font-size: 1.2rem; 
-		padding: 0 10px; 
-	}
-	
-	#nav .icons {
-		display: flex; 
-		list-style: none; 
-		margin: 0; 
-		padding: 0; 
-	}
-	
-	#nav .icons li {
-		margin-left: 0.5rem; 
-	}
-	
-	#nav .icons li a {
-		color: white; 
-		font-size: 1rem;
-		text-decoration: none; 
-		padding: 0; 
-		display: flex; 
-		align-items: center; 
-	}
-	
-	#nav .icons li a:hover {
-		color: white; 
-	}
-	
-	#nav a.active {
-		color: white; 
-	}
-	
-	@media screen and (max-width: 736px) {
-		#nav {
-			display: none; 
-		}
-	}
-		
 /* Main */
 
 	#main {
@@ -3952,22 +3833,6 @@ input, select, textarea {
 		#header {
 			width: 100%;            /* Make header full-width */
 			text-align: center;     /* Center-aligns the h1 and p content */
-		}
-		
-		.back-arrow {
-			display: inline-block;  /* Keeps the arrow on its own line */
-			font-size: 24px;        /* Adjust arrow size */
-			text-decoration: none;
-			color: #fff;
-			padding-right: 845px;     /* Add space between arrow and the edge */
-			margin-bottom: 0px;    /* Space between arrow and header content */
-			text-align: left;       /* Aligns the arrow to the left side */
-			transition: color 0.3s ease;
-			border-bottom: none;
-		}
-		
-		.back-arrow:hover {
-			color: #ccc; /* Change color on hover */
 		}
 		
 		#header h1, #header p {
