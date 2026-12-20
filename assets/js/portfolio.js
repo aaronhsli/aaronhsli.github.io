@@ -101,4 +101,192 @@
 			emptyMessage.hidden = visibleCount !== 0;
 		});
 	});
+
+	var flowChart = document.querySelector(".flow-chart");
+	if (flowChart) {
+		var flowSegments = Array.prototype.slice.call(flowChart.querySelectorAll(".investment-price-mark"));
+		var flowDot = flowChart.querySelector(".investment-dot");
+		var flowPaths = [
+			[
+				{ color: "down", d: "M12 40 C24 40 33 51 48 51" },
+				{ color: "down", d: "M48 51 C59 51 63 40 75 40" },
+				{ color: "up", d: "M75 40 C94 40 101 21 121 22 S135 25 145 22" },
+				{ color: "up", d: "M145 22 C160 22 164 37 172 40" },
+				{ color: "down", d: "M172 40 C181 40 186 42 196 42" },
+				{ color: "down", d: "M196 42 C207 42 211 40 220 40" },
+				{ color: "up", d: "M220 40 C239 40 247 18 269 19 S288 26 300 18" }
+			],
+			[
+				{ color: "up", d: "M12 40 C24 40 29 24 48 23 S64 21 75 24" },
+				{ color: "up", d: "M75 24 C90 25 95 39 104 40" },
+				{ color: "down", d: "M104 40 C112 40 117 52 130 52" },
+				{ color: "down", d: "M130 52 C147 52 149 40 160 40" },
+				{ color: "up", d: "M160 40 C180 40 187 20 208 20 S239 30 255 22 S286 16 300 18" }
+			],
+			[
+				{ color: "down", d: "M12 40 C24 40 28 49 43 50 S59 47 68 48" },
+				{ color: "down", d: "M68 48 C84 48 87 54 102 55 S122 52 132 51" },
+				{ color: "down", d: "M132 51 C147 51 152 40 164 40" },
+				{ color: "up", d: "M164 40 C184 40 192 29 211 26 S239 22 252 24" },
+				{ color: "up", d: "M252 24 C270 25 280 14 300 16" }
+			],
+			[
+				{ color: "up", d: "M12 40 C27 40 30 30 47 29 S62 32 74 31" },
+				{ color: "up", d: "M74 31 C92 30 96 20 114 19 S136 23 147 21" },
+				{ color: "up", d: "M147 21 C165 19 170 33 187 34 S206 28 218 29" },
+				{ color: "up", d: "M218 29 C237 30 246 18 261 19 S286 15 300 15" }
+			],
+			[
+				{ color: "down", d: "M12 40 C25 41 31 55 47 54 S63 49 72 49" },
+				{ color: "down", d: "M72 49 C89 49 92 40 104 40" },
+				{ color: "up", d: "M104 40 C123 40 128 28 145 27 S164 31 175 29" },
+				{ color: "up", d: "M175 29 C190 28 194 40 205 40" },
+				{ color: "down", d: "M205 40 C214 40 220 47 233 47" },
+				{ color: "down", d: "M233 47 C248 47 251 40 261 40" },
+				{ color: "up", d: "M261 40 C276 40 281 24 300 18" }
+			]
+		];
+		var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+		var pathOrder = [];
+		var lastPathIndex = -1;
+		var animationFrame = 0;
+		var clearTimer = 0;
+
+		function shuffleFlowPaths() {
+			pathOrder = flowPaths.map(function (_, index) { return index; });
+			for (var i = pathOrder.length - 1; i > 0; i -= 1) {
+				var swapIndex = Math.floor(Math.random() * (i + 1));
+				var currentIndex = pathOrder[i];
+				pathOrder[i] = pathOrder[swapIndex];
+				pathOrder[swapIndex] = currentIndex;
+			}
+
+			if (pathOrder[0] === lastPathIndex) {
+				var differentPathIndex = 1 + Math.floor(Math.random() * (pathOrder.length - 1));
+				var firstPathIndex = pathOrder[0];
+				pathOrder[0] = pathOrder[differentPathIndex];
+				pathOrder[differentPathIndex] = firstPathIndex;
+			}
+		}
+
+		function applyFlowPath(pathIndex, showCompletePath) {
+			var segmentLengths = [];
+			var activeSegments = [];
+			var totalLength = 0;
+			var path = flowPaths[pathIndex];
+
+			flowSegments.forEach(function (segment, index) {
+				var pathSegment = path[index];
+				if (!pathSegment) {
+					segment.style.display = "none";
+					return;
+				}
+
+				segment.style.display = "";
+				segment.classList.toggle("flow-mark-up", pathSegment.color === "up");
+				segment.classList.toggle("flow-mark-down", pathSegment.color === "down");
+				segment.setAttribute("d", pathSegment.d);
+				var length = segment.getTotalLength();
+				activeSegments.push(segment);
+				segmentLengths.push(length);
+				totalLength += length;
+				segment.style.strokeDashoffset = showCompletePath ? "0" : "1";
+				segment.style.opacity = showCompletePath ? "1" : "0";
+			});
+
+			var startPoint = activeSegments[0].getPointAtLength(0);
+			flowDot.setAttribute("cx", String(startPoint.x));
+			flowDot.setAttribute("cy", String(startPoint.y));
+			flowDot.style.opacity = showCompletePath ? "0" : "1";
+			return { segments: activeSegments, lengths: segmentLengths, total: totalLength };
+		}
+
+		function setFlowPosition(distance, segments, lengths) {
+			var remainingDistance = distance;
+			var activeSegment = lengths.length - 1;
+
+			for (var i = 0; i < lengths.length; i += 1) {
+				if (remainingDistance <= lengths[i] || i === lengths.length - 1) {
+					activeSegment = i;
+					break;
+				}
+				remainingDistance -= lengths[i];
+			}
+
+			var progress = Math.min(remainingDistance / lengths[activeSegment], 1);
+			segments.forEach(function (segment, index) {
+				if (index < activeSegment) {
+					segment.style.strokeDashoffset = "0";
+					segment.style.opacity = "1";
+				} else if (index === activeSegment) {
+					segment.style.strokeDashoffset = String(1 - progress);
+					segment.style.opacity = "1";
+				} else {
+					segment.style.strokeDashoffset = "1";
+					segment.style.opacity = "0";
+				}
+			});
+
+			var point = segments[activeSegment].getPointAtLength(remainingDistance);
+			flowDot.setAttribute("cx", String(point.x));
+			flowDot.setAttribute("cy", String(point.y));
+		}
+
+		function nextFlowPath() {
+			if (!pathOrder.length) {
+				shuffleFlowPaths();
+			}
+			lastPathIndex = pathOrder.shift();
+			return lastPathIndex;
+		}
+
+		function stopFlowAnimation() {
+			window.cancelAnimationFrame(animationFrame);
+			window.clearTimeout(clearTimer);
+		}
+
+		function runFlowAnimation() {
+			var pathIndex = nextFlowPath();
+			var pathMetrics = applyFlowPath(pathIndex, false);
+			var startedAt = null;
+			var duration = 9000;
+
+			function drawFrame(timestamp) {
+				if (startedAt === null) {
+					startedAt = timestamp;
+				}
+
+				var progress = Math.min((timestamp - startedAt) / duration, 1);
+				setFlowPosition(progress * pathMetrics.total, pathMetrics.segments, pathMetrics.lengths);
+
+				if (progress < 1) {
+					animationFrame = window.requestAnimationFrame(drawFrame);
+					return;
+				}
+
+				clearTimer = window.setTimeout(function () {
+					flowSegments.forEach(function (segment) {
+						segment.style.strokeDashoffset = "1";
+						segment.style.opacity = "0";
+					});
+					flowDot.style.opacity = "0";
+					clearTimer = window.setTimeout(runFlowAnimation, 450);
+				}, 500);
+			}
+
+			animationFrame = window.requestAnimationFrame(drawFrame);
+		}
+
+		function updateFlowMotion() {
+			stopFlowAnimation();
+			if (reducedMotion.matches) {
+				applyFlowPath(nextFlowPath(), true);
+			} else {
+				runFlowAnimation();
+			}
+		}
+
+		reducedMotion.addEventListener("change", updateFlowMotion);
+		updateFlowMotion();
+	}
 })();

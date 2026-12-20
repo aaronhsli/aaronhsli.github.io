@@ -283,6 +283,64 @@ body.portfolio-page {
 	line-height: 1.45;
 }
 
+.investment-flow {
+	display: grid;
+	max-width: 720px;
+	grid-template-columns: minmax(110px, 1fr) minmax(200px, 1.8fr) minmax(110px, 1fr);
+	align-items: center;
+	gap: 0.55rem;
+	margin-top: 1.65rem;
+}
+
+.flow-label {
+	color: var(--portfolio-muted);
+	font-family: "Manrope", sans-serif;
+	font-size: 0.72rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.flow-label-outcome {
+	text-align: right;
+}
+
+.flow-chart {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.market-open-line {
+	stroke: var(--portfolio-muted);
+	stroke-dasharray: 3 4;
+	stroke-opacity: 0.65;
+	stroke-width: 1;
+}
+
+.investment-price-mark {
+	fill: none;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2.4;
+}
+
+.investment-price-mark.flow-mark-up {
+	stroke: #67c996;
+}
+
+.investment-price-mark.flow-mark-down {
+	stroke: #e8797d;
+}
+
+.investment-dot {
+	opacity: 0;
+	fill: var(--portfolio-accent);
+	stroke: var(--portfolio-accent);
+	stroke-width: 2;
+}
+
 .hero-actions {
 	display: flex;
 	align-items: center;
@@ -378,11 +436,11 @@ body.portfolio-page {
 	font-size: 1rem;
 }
 
-.tool-grid {
+.toolkit-section .tool-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
 	gap: 0.45rem;
-	margin-top: 1.4rem;
+	margin-top: 2rem;
 	list-style: none;
 }
 
@@ -417,6 +475,12 @@ body.portfolio-page {
 	place-items: center;
 	font-size: 1.45rem;
 	line-height: 1;
+}
+
+.tool-logo svg {
+	display: block;
+	width: 100%;
+	height: 100%;
 }
 
 .tool-icon-monogram {
@@ -673,12 +737,14 @@ body.portfolio-page {
 	font-size: 0.78rem;
 	font-weight: 600;
 	line-height: 1.1;
+	background-color: color-mix(in srgb, var(--portfolio-pale) 90%, transparent);
 	transition: transform 160ms ease, background-color 160ms ease;
 }
 
-.floating-action:hover {
+.floating-action:hover,
+.floating-action:focus-visible {
 	transform: translateY(-2px);
-	background: var(--portfolio-pale);
+	background-color: var(--portfolio-pale);
 }
 
 .floating-action svg {
@@ -1049,6 +1115,30 @@ body.portfolio-page {
 		gap: 1rem;
 	}
 
+	.investment-flow {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 0.35rem;
+	}
+
+	.flow-label {
+		font-size: 0.65rem;
+	}
+
+	.flow-label-source {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.flow-label-outcome {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	.flow-chart {
+		grid-column: 1 / -1;
+		grid-row: 2;
+	}
+
 	.content-section {
 		padding: 3.5rem 0;
 	}
@@ -1100,6 +1190,16 @@ body.portfolio-page {
 	.portfolio-page *, .portfolio-page *::before, .portfolio-page *::after {
 		scroll-behavior: auto !important;
 		transition-duration: 0.01ms !important;
+	}
+
+	.investment-price-mark {
+		stroke-dasharray: none;
+		stroke-dashoffset: 0;
+		animation: none;
+	}
+
+	.investment-dot {
+		display: none;
 	}
 }
 
