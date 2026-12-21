@@ -442,11 +442,31 @@ body.portfolio-page {
 	font-size: 1rem;
 }
 
+.tool-categories {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.75rem;
+	margin-top: 2rem;
+}
+
+.tool-category {
+	min-width: 0;
+}
+
+.portfolio-page #main .tool-category h3 {
+	margin-bottom: 0.7rem;
+	color: var(--portfolio-muted);
+	font-size: 0.95rem;
+	letter-spacing: -0.02em;
+}
+
 .toolkit-section .tool-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+	grid-template-columns: repeat(auto-fill, 84px);
+	justify-content: start;
 	gap: 0.45rem;
-	margin-top: 2rem;
+	margin-top: 0;
+	padding-left: 0;
 	list-style: none;
 }
 
@@ -489,17 +509,11 @@ body.portfolio-page {
 	height: 100%;
 }
 
-.tool-icon-monogram {
-	border: 1px solid currentColor;
-	border-radius: 5px;
-	font-family: "Manrope", sans-serif;
-	font-size: 0.68rem;
-	font-weight: 800;
-	letter-spacing: -0.06em;
-}
-
 .tool-icon-python { color: #3776ab; }
+.tool-icon-pandas { color: #130754; }
+.tool-icon-numpy { color: #4dabcf; }
 .tool-icon-sql { color: #77a9d8; }
+.tool-icon-postgresql { color: #4169e1; }
 .tool-icon-terraform { color: #a78bfa; }
 .tool-icon-github { color: var(--portfolio-ink); }
 .tool-icon-vault { color: #ef6c43; }
@@ -515,7 +529,7 @@ body.portfolio-page {
 .tool-icon-flux { color: #3a78c2; }
 .tool-icon-powershell { color: #5391fe; }
 .tool-icon-bash { color: #d0d5da; }
-.tool-icon-dbt { color: #ff694b; }
+.tool-icon-dbt { color: #fe6703; }
 .tool-icon-airflow { color: #00c7d4; }
 .tool-icon-tensorflow { color: #ff9a00; }
 .tool-icon-jupyter { color: #f37726; }
