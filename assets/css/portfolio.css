@@ -62,7 +62,7 @@ body.portfolio-page {
 	background-image: url("images/overlay.png"), var(--portfolio-page-background);
 	background-attachment: fixed;
 	color: var(--portfolio-ink);
-	font-family: "DM Sans", sans-serif;
+	font-family: Consolas, "Courier New", monospace;
 	font-size: 16px;
 	line-height: 1.65;
 	-webkit-font-smoothing: antialiased;
@@ -117,7 +117,7 @@ body.portfolio-page {
 
 .portfolio-page h1, .portfolio-page h2, .portfolio-page h3, .portfolio-page h4 {
 	color: var(--portfolio-ink);
-	font-family: "Manrope", sans-serif;
+	font-family: Consolas, "Courier New", monospace;
 	font-weight: 700;
 	letter-spacing: -0.035em;
 }
@@ -226,11 +226,19 @@ body.portfolio-page {
 .hero {
 	position: relative;
 	display: grid;
-	grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.75fr);
+	grid-template-columns: minmax(0, 1fr);
 	align-items: center;
-	gap: 3rem;
+	justify-items: center;
 	min-height: 550px;
 	padding: 5.5rem 0 7rem;
+}
+
+.hero-copy {
+	width: min(100%, 900px);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
 }
 
 .hero::before {
@@ -255,7 +263,7 @@ body.portfolio-page {
 	text-transform: uppercase;
 }
 
-.status-dot, .now-indicator {
+.status-dot {
 	width: 8px;
 	height: 8px;
 	border-radius: 50%;
@@ -266,6 +274,7 @@ body.portfolio-page {
 .hero h1 {
 	max-width: 730px;
 	font-size: clamp(2.8rem, 6.1vw, 5.1rem);
+	font-weight: 500;
 	line-height: 1.08;
 }
 
@@ -275,11 +284,13 @@ body.portfolio-page {
 
 .hero-tagline {
 	max-width: 600px;
+	margin-right: auto;
+	margin-left: auto;
 	margin-top: 0.7rem !important;
 	color: var(--portfolio-accent);
-	font-family: "Manrope", sans-serif;
+	font-family: Consolas, "Courier New", monospace;
 	font-size: clamp(1.05rem, 2vw, 1.35rem);
-	font-weight: 600;
+	font-weight: 500;
 	letter-spacing: -0.02em;
 	line-height: 1.45;
 }
@@ -290,12 +301,12 @@ body.portfolio-page {
 	grid-template-columns: minmax(110px, 1fr) minmax(200px, 2.2fr) minmax(110px, 1fr);
 	align-items: center;
 	gap: 0.55rem 3.5rem;
-	margin-top: 1.65rem;
+	margin: 1.65rem auto 0;
 }
 
 .flow-label {
 	color: var(--portfolio-muted);
-	font-family: "Manrope", sans-serif;
+	font-family: Consolas, "Courier New", monospace;
 	font-size: 0.72rem;
 	font-weight: 600;
 	line-height: 1.4;
@@ -347,14 +358,7 @@ body.portfolio-page {
 	stroke-width: 2;
 }
 
-.hero-actions {
-	display: flex;
-	align-items: center;
-	gap: 1.5rem;
-	margin-top: 2rem;
-}
-
-.text-link, .card-link {
+.card-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
@@ -362,55 +366,6 @@ body.portfolio-page {
 	font-size: 0.91rem;
 	font-weight: 600;
 	text-decoration: none;
-}
-
-.now-card {
-	padding: 1.6rem;
-	border: 1px solid var(--portfolio-line);
-	border-radius: 10px;
-	background: var(--portfolio-card);
-	box-shadow: 0 16px 45px rgba(0, 0, 0, 0.16);
-}
-
-.now-card-top {
-	display: flex;
-	align-items: center;
-	gap: 0.65rem;
-	color: var(--portfolio-muted);
-	font-size: 0.67rem;
-	font-weight: 700;
-	letter-spacing: 0.12em;
-}
-
-.now-title {
-	margin-top: 1.8rem !important;
-	font-family: "Manrope", sans-serif;
-	font-size: 1.8rem;
-	font-weight: 700;
-	letter-spacing: -0.04em;
-	line-height: 1.25;
-}
-
-.now-description {
-	margin-top: 0.8rem !important;
-	color: var(--portfolio-muted);
-	font-size: 0.9rem;
-}
-
-.scroll-cue {
-	position: absolute;
-	bottom: 2.2rem;
-	left: 0;
-	display: flex;
-	align-items: center;
-	gap: 0.6rem;
-	color: var(--portfolio-muted);
-	font-size: 0.78rem;
-	text-decoration: none;
-}
-
-.scroll-cue span {
-	color: var(--portfolio-accent);
 }
 
 .content-section {
@@ -588,7 +543,7 @@ body.portfolio-page {
 
 .listening-track {
 	margin-top: 0.4rem !important;
-	font-family: "Manrope", sans-serif;
+	font-family: Consolas, "Courier New", monospace;
 	font-size: 1.35rem;
 	font-weight: 700;
 	letter-spacing: -0.04em;
@@ -984,7 +939,7 @@ body.portfolio-page {
 }
 
 .degree {
-	font-family: "Manrope", sans-serif;
+	font-family: Consolas, "Courier New", monospace;
 	font-size: 1.1rem;
 	font-weight: 700;
 }
@@ -1069,18 +1024,8 @@ body.portfolio-page {
 	}
 
 	.hero {
-		grid-template-columns: 1fr;
-		gap: 2rem;
 		min-height: auto;
 		padding: 5rem 0 6rem;
-	}
-
-	.now-card {
-		max-width: 460px;
-	}
-
-	.scroll-cue {
-		bottom: 2rem;
 	}
 
 	.project-grid {
@@ -1128,12 +1073,6 @@ body.portfolio-page {
 
 	.hero h1 {
 		font-size: clamp(2.5rem, 12vw, 3.6rem);
-	}
-
-	.hero-actions {
-		align-items: flex-start;
-		flex-direction: column;
-		gap: 1rem;
 	}
 
 	.investment-flow {
