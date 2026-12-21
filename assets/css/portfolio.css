@@ -57,6 +57,7 @@ html {
 
 body.portfolio-page {
 	min-width: 320px;
+	margin: 0;
 	background-color: var(--portfolio-deep);
 	background-image: url("images/overlay.png"), var(--portfolio-page-background);
 	background-attachment: fixed;
@@ -286,9 +287,9 @@ body.portfolio-page {
 .investment-flow {
 	display: grid;
 	max-width: 720px;
-	grid-template-columns: minmax(110px, 1fr) minmax(200px, 1.8fr) minmax(110px, 1fr);
+	grid-template-columns: minmax(110px, 1fr) minmax(200px, 2.2fr) minmax(110px, 1fr);
 	align-items: center;
-	gap: 0.55rem;
+	gap: 0.55rem 3.5rem;
 	margin-top: 1.65rem;
 }
 
@@ -300,12 +301,17 @@ body.portfolio-page {
 	line-height: 1.4;
 }
 
-.flow-label-outcome {
+.flow-label-source {
 	text-align: right;
+}
+
+.flow-label-outcome {
+	text-align: left;
 }
 
 .flow-chart {
 	display: block;
+	overflow: visible;
 	width: 100%;
 	height: auto;
 }
@@ -1117,7 +1123,7 @@ body.portfolio-page {
 
 	.investment-flow {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: 0.35rem;
+		gap: 0.9rem 0.75rem;
 	}
 
 	.flow-label {
@@ -1127,11 +1133,13 @@ body.portfolio-page {
 	.flow-label-source {
 		grid-column: 1;
 		grid-row: 1;
+		text-align: left;
 	}
 
 	.flow-label-outcome {
 		grid-column: 2;
 		grid-row: 1;
+		text-align: right;
 	}
 
 	.flow-chart {
